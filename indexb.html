@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Undangan Aqiqah | Ananda Khadija - Musik Religi</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fefaf5 0%, #f6f2ea 100%);
+      font-family: 'Inter', sans-serif;
+      color: #2e241f;
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e9dfd3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c0a080;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    h1, h2, h3, .handwriting {
+      font-family: 'Playfair Display', serif;
+    }
+
+    h2 {
+      font-size: 2rem;
+      letter-spacing: -0.3px;
+      color: #3d2b21;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: #dbb87c;
+      border-radius: 4px;
+    }
+
+    .card-modern {
+      background: rgba(255, 248, 240, 0.85);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0,0,0,0.02);
+      border: 1px solid rgba(255,245,235,0.7);
+      transition: transform 0.25s ease, box-shadow 0.3s;
+    }
+    .card-modern:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 38px -16px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-gold {
+      background: linear-gradient(105deg, #e7cf9e, #dbb87c);
+      border: none;
+      padding: 12px 28px;
+      font-weight: 600;
+      border-radius: 60px;
+      color: #2c1f17;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    .btn-gold:hover {
+      background: linear-gradient(105deg, #f2e0b0, #e2c488);
+      transform: scale(1.02);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #dbb87c;
+      padding: 10px 26px;
+      border-radius: 60px;
+      font-weight: 500;
+      color: #5a3f2e;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      background: #dbb87c20;
+      border-color: #c7a469;
+    }
+
+    /* hero */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 2rem 0;
+    }
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .bismillah {
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: #b8885c;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+    .baby-name {
+      font-size: 4rem;
+      font-weight: 700;
+      color: #3b281e;
+      line-height: 1.2;
+      margin: 0.5rem 0;
+    }
+    .parents-name {
+      font-size: 1rem;
+      letter-spacing: 1px;
+      color: #8b694c;
+      margin-bottom: 1.5rem;
+    }
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(219,184,124,0.2);
+      backdrop-filter: blur(4px);
+      padding: 8px 22px;
+      border-radius: 60px;
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+    .countdown-timer {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+    .time-block {
+      background: rgba(255,255,245,0.7);
+      backdrop-filter: blur(8px);
+      padding: 0.8rem 1rem;
+      min-width: 85px;
+      border-radius: 2rem;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+    }
+    .time-number {
+      font-size: 2.3rem;
+      font-weight: 800;
+      font-family: 'Inter', monospace;
+      color: #9b6e48;
+    }
+    .time-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid #efe2d4;
+    }
+    section:last-of-type {
+      border-bottom: none;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .info-item {
+      text-align: center;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.02);
+    }
+    .info-icon {
+      font-size: 2.5rem;
+      color: #dbb87c;
+      margin-bottom: 1rem;
+    }
+    .map-wrapper {
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+      margin-top: 1rem;
+    }
+    iframe {
+      width: 100%;
+      height: 280px;
+      border: 0;
+    }
+    .gallery-grid {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .gallery-card {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      width: 180px;
+      text-align: center;
+      transition: 0.2s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+    .gallery-card i {
+      font-size: 3.5rem;
+      color: #cbad81;
+      margin-bottom: 0.8rem;
+    }
+    .rsvp-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 60px;
+      border: 1px solid #eedfcb;
+      background: #fffdfa;
+      font-family: 'Inter', sans-serif;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #dbb87c;
+      box-shadow: 0 0 0 3px rgba(219,184,124,0.2);
+    }
+    .radio-group {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+    .btn-wa {
+      background: #25D366;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 14px;
+      font-weight: 600;
+      border-radius: 60px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-wa:hover {
+      background: #20b859;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #9e846b;
+      font-size: 0.8rem;
+    }
+    /* Music player widget */
+    .music-widget {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 999;
+      background: rgba(255, 248, 240, 0.95);
+      backdrop-filter: blur(12px);
+      border-radius: 60px;
+      padding: 8px 18px 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      border: 1px solid rgba(219,184,124,0.5);
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+    }
+    .music-widget:hover {
+      background: #fffaf2;
+    }
+    .music-btn {
+      background: #dbb87c;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #2c241e;
+      font-size: 1.1rem;
+      transition: 0.2s;
+    }
+    .music-btn:hover {
+      background: #e6ca93;
+      transform: scale(1.02);
+    }
+    .music-info {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #7b5d42;
+      max-width: 140px;
+      white-space: nowrap;
+    }
+    .music-info span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: normal;
+      color: #b58f67;
+    }
+    @media (max-width: 550px) {
+      .music-widget { padding: 5px 12px 5px 8px; bottom: 16px; left: 16px; }
+      .music-info { display: none; }
+      .music-btn { width: 34px; height: 34px; font-size: 0.9rem; }
+      .baby-name { font-size: 2.4rem; }
+      .time-block { min-width: 65px; padding: 0.5rem; }
+      .time-number { font-size: 1.6rem; }
+      section { padding: 50px 0; }
+    }
+    .floating-rsvp {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #dbb87c;
+      color: #2c1f17;
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-weight: bold;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+      z-index: 99;
+      text-decoration: none;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Hero section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+      <p style="font-weight: 500; color: #aa8362;">Dengan memohon rahmat Allah SWT</p>
+      <h1 class="baby-name">Rayyan Fathir <br>Al-Naer</h1>
+      <div class="parents-name">Putri tercinta dari Bapak Ahmad Fauzi & Ibu Larasati</div>
+      <div class="date-badge">
+        <i class="fas fa-calendar-alt"></i> Sabtu, 20 Juni 2026 | 09.00 - selesai
+      </div>
+      <div class="countdown-timer" id="countdown">
+        <div class="time-block"><div class="time-number" id="days">00</div><div class="time-label">Hari</div></div>
+        <div class="time-block"><div class="time-number" id="hours">00</div><div class="time-label">Jam</div></div>
+        <div class="time-block"><div class="time-number" id="minutes">00</div><div class="time-label">Menit</div></div>
+        <div class="time-block"><div class="time-number" id="seconds">00</div><div class="time-label">Detik</div></div>
+      </div>
+      <p style="margin: 1rem 0 1.8rem 0; color: #5f4534; max-width: 550px; margin-left: auto; margin-right: auto;">“Ya Allah, berkahilah kami dalam anugerah-Mu ini, jadikanlah anak ini sebagai penyejuk mata dan generasi yang shalihah.”</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <button class="btn-gold" onclick="scrollToRSVP()"><i class="fas fa-check-circle"></i> Konfirmasi Kehadiran</button>
+        <a href="#location-map" class="btn-outline" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;"><i class="fas fa-map-marker-alt"></i> Lihat Lokasi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detail Acara -->
+  <section id="details">
+    <div style="text-align: center;">
+      <h2>✨ Acara Aqiqah ✨</h2>
+      <p style="max-width: 600px; margin: 1rem auto 2rem auto; color: #5f4c3c;">Dengan sukacita, kami mengundang keluarga, kerabat, dan sahabat untuk hadir memberikan doa restu.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-item card-modern">
+        <div class="info-icon"><i class="fas fa-clock"></i></div>
+        <h4>Waktu & Tanggal</h4>
+        <p>Sabtu, 20 Juni 2026<br>Pukul 09.00 – 12.00 WIB</p>
+      </div>
+      <div class="info-item card-modern">
+        <div class="info-icon"><i class="fas fa-mosque"></i></div>
+        <h4>Rangkaian Acara</h4>
+        <p>• Pembukaan & Tilawah<br>• Sambutan & Doa bersama<br>• Pemotongan kambing aqiqah<br>• Santunan & hidangan</p>
+      </div>
+      <div class="info-item card-modern">
+        <div class="info-icon"><i class="fas fa-utensils"></i></div>
+        <h4>Hidangan</h4>
+        <p>Nasi kotak & menu spesial Nusantara<br>Disediakan untuk tamu undangan</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lokasi + Maps -->
+  <section id="location-map">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <h2>📍 Lokasi Acara</h2>
+      <p style="color: #7d604b;">Graha Nuansa Islami + Taman Serbaguna</p>
+    </div>
+    <div class="card-modern" style="padding: 1.2rem; background: white;">
+      <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
+        <div style="flex: 1; min-width: 200px;">
+          <i class="fas fa-map-pin" style="color: #dbb87c; font-size: 1.8rem;"></i>
+          <h4 style="margin: 0.5rem 0 0.3rem;">Alamat lengkap</h4>
+          <p>Jl. Mutiara Hijau No. 45, Kel. Cipageran, Kec. Cimahi Utara, Kota Bandung, Jawa Barat 40513</p>
+          <a href="https://maps.google.com/?q=Jl.+Mutiara+Hijau+No.45+Cimahi" target="_blank" class="btn-outline" style="display: inline-block; margin-top: 12px; text-decoration: none;"><i class="fas fa-directions"></i> Buka Google Maps</a>
+        </div>
+        <div class="map-wrapper" style="flex: 2;">
+          <iframe src="https://maps.google.com/maps?q=Jl.+Mutiara+Hijau+No.45+Cimahi&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 2rem; background: #fcf6ef; padding: 1.2rem; border-radius: 2rem; text-align: center;">
+      <i class="fas fa-parking"></i> Area parkir luas tersedia | <i class="fas fa-wheelchair"></i> Ramah keluarga
+    </div>
+  </section>
+
+  <!-- Galeri momen simbolis -->
+  <section id="gallery">
+    <div style="text-align: center;">
+      <h2>📸 Momen Bahagia</h2>
+      <p>Potret kebersamaan & harapan untuk Ananda Khadija</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-card"><i class="fas fa-baby-carriage"></i><br><span>Ananda tersayang</span></div>
+      <div class="gallery-card"><i class="fas fa-hand-sparkles"></i><br><span>Doa kedua orang tua</span></div>
+      <div class="gallery-card"><i class="fas fa-drumstick-bite"></i><br><span>Hidangan aqiqah</span></div>
+      <div class="gallery-card"><i class="fas fa-hands-clapping"></i><br><span>Kebersamaan keluarga</span></div>
+    </div>
+  </section>
+
+  <!-- RSVP Modern + WhatsApp -->
+  <section id="rsvp-sec">
+    <div style="text-align: center;">
+      <h2>💌 Konfirmasi Kehadiran</h2>
+      <p>Mohon isi form di bawah untuk memudahkan kesiapan hidangan</p>
+    </div>
+    <div class="rsvp-card card-modern" style="margin-top: 2rem;">
+      <form id="rsvpForm">
+        <div class="form-group">
+          <label>Nama Lengkap *</label>
+          <input type="text" id="guestName" placeholder="Contoh: Budi Santoso / Keluarga" required>
+        </div>
+        <div class="form-group">
+          <label>Status Kehadiran</label>
+          <div class="radio-group">
+            <label><input type="radio" name="attendance" value="Hadir" checked> <i class="fas fa-smile-wink"></i> Hadir</label>
+            <label><input type="radio" name="attendance" value="Tidak Hadir"> <i class="fas fa-calendar-times"></i> Tidak Hadir</label>
+          </div>
+        </div>
+        <div class="form-group" id="jumlahGroup">
+          <label>Jumlah Tamu (termasuk Anda)</label>
+          <input type="number" id="jumlahTamu" min="1" value="1" placeholder="Jumlah orang">
+        </div>
+        <div class="form-group">
+          <label>Ucapan & Doa (opsional)</label>
+          <input type="text" id="message" placeholder="Kami senang hadir, semoga berkah...">
+        </div>
+        <button type="button" id="sendWAbtn" class="btn-wa"><i class="fab fa-whatsapp"></i> Kirim Konfirmasi via WhatsApp</button>
+      </form>
+      <p style="font-size: 0.75rem; text-align: center; margin-top: 1rem; color:#a28468;">*Klik tombol di atas akan membuka WhatsApp panitia. Ucapan terima kasih untuk doa restunya.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>🌿 "Barangsiapa yang memiliki anak, lalu melaksanakan aqiqah, maka anak tersebut akan menjadi syafaat baginya." (HR. Ahmad) 🌿</p>
+    <p style="margin-top: 12px;">© 2026 | Undangan Digital Aqiqah Ananda Khadija Az-Zahra | Kami tunggu kedatangan Bapak/Ibu/Saudara/i</p>
+  </footer>
+</div>
+
+<!-- Floating RSVP button -->
+<a href="#rsvp-sec" class="floating-rsvp" id="floatingBtn"><i class="fas fa-envelope"></i> RSVP Sekarang</a>
+
+<!-- MUSIC WIDGET - Instrumen Religi (dapat diganti dengan file mp3 religi asli) -->
+<div class="music-widget" id="musicWidget">
+  <button class="music-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
+  <div class="music-info">
+    🎵 Instrumen Religi <span>Asmaul Husna • Nada damai</span>
+  </div>
+</div>
+<audio id="bgReligiousMusic" loop preload="auto">
+  <!-- Gantilah URL di bawah dengan file MP3 instrumen religi pilihan Anda (contoh: sholawat instrumental, gambus, dll) 
+       URL ini adalah contoh instrumen berlisensi bebas (non-religi) untuk demo, namun sangat disarankan mengganti 
+       dengan file instrumen religi asli milik sendiri agar sesuai dengan tema. -->
+  <source src="https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3" type="audio/mpeg">
+  Browser Anda tidak mendukung elemen audio.
+</audio>
+
+<script>
+  // ======================= COUNTDOWN TIMER =======================
+  function getTargetDate() {
+    return new Date(2026, 5, 20, 9, 0, 0);
+  }
+  function updateCountdown() {
+    const target = getTargetDate();
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) {
+      document.getElementById('days').innerText = '00';
+      document.getElementById('hours').innerText = '00';
+      document.getElementById('minutes').innerText = '00';
+      document.getElementById('seconds').innerText = '00';
+      return;
+    }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (86400000)) / (3600000));
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    document.getElementById('days').innerText = days < 10 ? '0'+days : days;
+    document.getElementById('hours').innerText = hours < 10 ? '0'+hours : hours;
+    document.getElementById('minutes').innerText = minutes < 10 ? '0'+minutes : minutes;
+    document.getElementById('seconds').innerText = seconds < 10 ? '0'+seconds : seconds;
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // ======================= MUSIK RELIGI (PLAYER) =======================
+  const audio = document.getElementById('bgReligiousMusic');
+  const playBtn = document.getElementById('playPauseBtn');
+  let isPlaying = false;
+
+  function toggleMusic() {
+    if (isPlaying) {
+      audio.pause();
+      playBtn.innerHTML = '<i class="fas fa-play"></i>';
+      isPlaying = false;
+    } else {
+      // Coba play (browser mungkin perlu interaksi user terlebih dahulu, tombol ini sudah interaksi manual)
+      audio.play().then(() => {
+        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        isPlaying = true;
+      }).catch(err => {
+        console.warn("Autoplay dicegah browser, tetapi musik bisa diputar manual oleh pengguna.");
+        // tetap ubah state jika gagal biar tidak error
+        if (!isPlaying) playBtn.innerHTML = '<i class="fas fa-play"></i>';
+      });
+    }
+  }
+
+  playBtn.addEventListener('click', toggleMusic);
+  
+  // Saat audio selesai (loop aktif, tidak perlu penanganan khusus)
+  audio.addEventListener('ended', () => {
+    if (audio.loop) {
+      audio.play().catch(e => console.log);
+    } else {
+      playBtn.innerHTML = '<i class="fas fa-play"></i>';
+      isPlaying = false;
+    }
+  });
+  
+  // Inisialisasi text & pastikan volume wajar
+  audio.volume = 0.45; // volume latar yg nyaman
+  audio.loop = true;
+
+  // ======================= RSVP & WHATSAPP =======================
+  window.scrollToRSVP = function() {
+    document.getElementById('rsvp-sec').scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const hadirRadio = document.querySelector('input[value="Hadir"]');
+  const tidakHadirRadio = document.querySelector('input[value="Tidak Hadir"]');
+  const jumlahInput = document.getElementById('jumlahTamu');
+  
+  function updateJumlahField() {
+    if (tidakHadirRadio.checked) {
+      jumlahInput.disabled = true;
+      jumlahInput.value = '0';
+      jumlahInput.style.opacity = '0.6';
+    } else {
+      jumlahInput.disabled = false;
+      if (jumlahInput.value === '0') jumlahInput.value = '1';
+      jumlahInput.style.opacity = '1';
+    }
+  }
+  hadirRadio.addEventListener('change', updateJumlahField);
+  tidakHadirRadio.addEventListener('change', updateJumlahField);
+  updateJumlahField();
+
+  const WA_NUMBER = '6281234567890'; // Ganti dengan nomor WhatsApp panitia (tanpa tanda +)
+  document.getElementById('sendWAbtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    const nama = document.getElementById('guestName').value.trim();
+    if (!nama) {
+      alert("Mohon isi nama lengkap terlebih dahulu.");
+      document.getElementById('guestName').focus();
+      return;
+    }
+    let status = hadirRadio.checked ? 'Hadir' : 'Tidak Hadir';
+    let jumlah = jumlahInput.value;
+    if (status === 'Tidak Hadir') {
+      jumlah = '0 (tidak hadir)';
+    } else {
+      if (!jumlah || jumlah < 1) jumlah = '1';
+    }
+    let ucapan = document.getElementById('message').value.trim();
+    let ucapanText = ucapan ? `\n\n💬 Ucapan: ${ucapan}` : '';
+    
+    const babyName = "Ananda Khadija Az-Zahra";
+    const parentName = "Bapak Ahmad Fauzi & Ibu Larasati";
+    
+    let waMessage = `*Konfirmasi Undangan Aqiqah*%0A%0A` +
+      `Assalamu'alaikum Wr. Wb.%0A` +
+      `Saya yang bertanda tangan:%0A` +
+      `Nama: ${nama}%0A` +
+      `Kehadiran: ${status}%0A` +
+      `Jumlah tamu: ${jumlah}%0A` +
+      `Acara aqiqah untuk: ${babyName} (putri ${parentName})%0A` +
+      `Hari/Tanggal: Sabtu, 20 Juni 2026%0A` +
+      `Lokasi: Graha Nuansa Islami, Jl. Mutiara Hijau No.45 Cimahi%0A` +
+      `${ucapanText}%0A%0A` +
+      `Terima kasih, mohon maaf jika ada kesalahan. Wassalam.`;
+    
+    const fullLink = `https://wa.me/${WA_NUMBER}?text=${waMessage}`;
+    window.open(fullLink, '_blank');
+    alert(`Konfirmasi akan dikirim ke WhatsApp panitia. Terima kasih ${nama}!`);
+  });
+
+  document.getElementById('floatingBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('rsvp-sec').scrollIntoView({ behavior: 'smooth' });
+  });
+  
+  // Pesan tambahan untuk mengganti file musik religi (petunjuk di console)
+  console.log("🎵 Musik religi aktif: file contoh. Untuk mengganti dengan instrumen asli, edit <audio> src pada kode HTML.");
+</script>
+</body>
+</html>
